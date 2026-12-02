@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: minefort-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python index.py
+    healthCheckPath: /
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: MINEFORT_COOKIE
+        sync: false
+      - key: ALLOWED_USER_ID
+        sync: false   
